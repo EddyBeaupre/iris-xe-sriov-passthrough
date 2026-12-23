@@ -90,11 +90,9 @@ The first line should contain `[8086:46a6]`. The second is your kernel version; 
 
 ### 3.2 Get this repository
 
-At the top of this GitHub page, click **Code** and copy the HTTPS address. Then, using that address:
-
 ```bash
 apt update && apt install -y git
-git clone PASTE-THE-ADDRESS-HERE /root/iris-xe
+git clone https://github.com/EddyBeaupre/iris-xe-sriov-passthrough.git /root/iris-xe
 cd /root/iris-xe
 ```
 
