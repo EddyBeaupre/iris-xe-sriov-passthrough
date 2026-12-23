@@ -1,0 +1,12 @@
+#!/bin/sh
+# Splits the Intel iGPU into N virtual functions (SR-IOV) before the VMs start.
+# Usage: igpu-vf [N]   (default 1, run by igpu-vf.service)
+set -e
+D=/sys/bus/pci/devices/0000:00:02.0; N=${1:-1}
+i=0; while [ ! -e "$D/driver" ] || [ ! -d "$D/drm" ]; do i=$((i+1)); [ $i -le 30 ] || { echo "The iGPU has no driver"; exit 1; }; sleep 1; done
+modprobe vfio-pci
+[ "$(cat $D/sriov_numvfs)" = "$N" ] && exit 0
+echo 0 > $D/sriov_drivers_autoprobe      # the host must not use the slices itself
+echo "$N" > $D/sriov_numvfs
+echo 1 > $D/sriov_drivers_autoprobe      # Proxmox must be able to attach them
+echo "$(cat $D/sriov_numvfs) slice(s) created, driver $(basename "$(readlink $D/driver)")"

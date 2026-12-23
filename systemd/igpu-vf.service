@@ -1,0 +1,12 @@
+[Unit]
+Description=Split the Intel iGPU for VMs (SR-IOV)
+After=systemd-modules-load.service systemd-udev-settle.service
+Before=pve-guests.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/igpu-vf 7
+
+[Install]
+WantedBy=multi-user.target
